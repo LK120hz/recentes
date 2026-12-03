@@ -1,0 +1,51 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Colocar os arquivos nas pastas certas
+        shell: bash
+        run: |
+          mkdir -p app/src/main/java/app/recentes app/src/main/res/xml app/src/main/res/values app/src/main/res/drawable gradle/wrapper
+          mover() { if [ -f "$1" ]; then mv "$1" "$2"; fi; }
+          mover AndroidManifest.xml app/src/main/
+          mover RecentesActivity.kt app/src/main/java/app/recentes/
+          mover RecentesService.kt app/src/main/java/app/recentes/
+          mover RecentesTile.kt app/src/main/java/app/recentes/
+          mover accessibility_service_config.xml app/src/main/res/xml/
+          mover strings.xml app/src/main/res/values/
+          mover styles.xml app/src/main/res/values/
+          mover ic_launcher.xml app/src/main/res/drawable/
+          mover ic_tile.xml app/src/main/res/drawable/
+          mover gradle-wrapper.properties gradle/wrapper/
+          shopt -s nullglob
+          for f in build.gradle*.kts; do
+            if grep -q "apply false" "$f"; then cp "$f" /tmp/raiz.kts; else cp "$f" /tmp/app.kts; fi
+            rm -f "$f"
+          done
+          if [ -f /tmp/raiz.kts ]; then cp /tmp/raiz.kts build.gradle.kts; fi
+          if [ -f /tmp/app.kts ]; then cp /tmp/app.kts app/build.gradle.kts; fi
+          find . -type f -not -path "./.git/*" | sort
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recentes-apk
+          path: app/build/outputs/apk/debug/*.apk
