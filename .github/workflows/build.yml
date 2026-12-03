@@ -13,7 +13,7 @@ jobs:
       - name: Colocar os arquivos nas pastas certas
         shell: bash
         run: |
-          mkdir -p app/src/main/java/app/recentes app/src/main/res/xml app/src/main/res/values app/src/main/res/drawable gradle/wrapper
+          mkdir -p app/src/main/java/app/recentes app/src/main/res/xml app/src/main/res/values app/src/main/res/drawable app/src/main/res/layout gradle/wrapper
           mover() { if [ -f "$1" ]; then mv "$1" "$2"; fi; }
           mover AndroidManifest.xml app/src/main/
           mover RecentesActivity.kt app/src/main/java/app/recentes/
@@ -24,6 +24,7 @@ jobs:
           mover styles.xml app/src/main/res/values/
           mover ic_launcher.xml app/src/main/res/drawable/
           mover ic_tile.xml app/src/main/res/drawable/
+          mover dialog_recentes.xml app/src/main/res/layout/
           mover gradle-wrapper.properties gradle/wrapper/
           shopt -s nullglob
           for f in build.gradle*.kts; do
