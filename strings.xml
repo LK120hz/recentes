@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recentes</string>
+    <string name="titulo">Apps recentes</string>
+    <string name="limpar">Limpar</string>
+    <string name="sem_permissao">Falta a permissão de acesso ao uso. Sem ela não dá para listar os apps recentes.</string>
+    <string name="dar_permissao">Dar permissão</string>
+    <string name="vazio">Nenhum app recente ainda.</string>
+    <string name="erro_abrir">Não foi possível abrir o app.</string>
+    <string name="descricao_servico">Mostra um botão na barra de navegação que abre a lista de apps recentes. Não lê nem controla o conteúdo da tela.</string>
+</resources>
